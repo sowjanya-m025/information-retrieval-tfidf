@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+
+  <a class="navbar-brand" href="/" style="font-size: 28px">
+    <strong>Study</strong> Search Engine
+  </a>
+
+  <form class="form-inline my-3" action="/search" method="GET">
+
+    {{form.keyword(class_="form-control form-control-lg mr-2 shadow-sm",
+    style="width: 400px;", value=keyword,
+    placeholder="Search topics like DBMS, OS, AI...")}}
+
+
+    <button class="btn btn-primary btn-lg shadow-sm" type="submit">
+      Search
+    </button>
+
+  </form>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+{% if not data %}
+  <div class="search-item text-center mt-4">
+    <span style="font-size: 18px;">
+      No study materials found for your query 📚
+    </span>
+  </div>
+{% else %}
+
+  {% for i in range(start, end) %}
+    <div class="search-item">
+
+      <!-- TITLE -->
+      <h3 class="si-title">
+        {{ data[i][1] }}
+      </h3>
+
+      <!-- SCORE -->
+      <div class="badge badge-success mt-2">
+        Score: {{ data[i][4] }}
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="desc mt-2">
+        {{ data[i][2][:300] }}
+      </div>
+
+      <!-- BUTTON -->
+      <a href="{{ data[i][3] }}" target="_blank" class="btn btn-sm btn-primary mt-2">
+        Watch Lecture
+      </a>
+
+      <!-- LINK -->
+      <div class="si-link mt-2">
+        {{ data[i][3] }}
+      </div>
+
+    </div>
+  {% endfor %}
+
+{% endif %}
+
+{% if data %}
+<nav class="search-pagination" aria-label="Page navigation">
+  <ul class="pagination">
+
+    {% if page != 1 %}
+      <li class="page-item">
+        <a class="page-link"
+           href="/search?keyword={{keyword}}&page={{page - 1}}">
+          Previous
+        </a>
+      </li>
+    {% endif %}
+
+    {% for i in range(1, total+1) %}
+      <li class="page-item {% if page == i %}active{% endif %}">
+        <a class="page-link"
+           href="/search?keyword={{keyword}}&page={{i}}">
+          {{ i }}
+        </a>
+      </li>
+    {% endfor %}
+
+    {% if page != total %}
+      <li class="page-item">
+        <a class="page-link"
+           href="/search?keyword={{keyword}}&page={{page + 1}}">
+          Next
+        </a>
+      </li>
+    {% endif %}
+
+  </ul>
+</nav>
+{% endif %}
+
+{% endblock %}

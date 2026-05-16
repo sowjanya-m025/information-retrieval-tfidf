@@ -1,0 +1,105 @@
+/* =========================
+   BASE LAYOUT
+========================= */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  margin-bottom: 60px;
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* dark overlay for readability */
+.container-fluid {
+  background: rgba(0, 0, 0, 0.65);
+  min-height: 100vh;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title-index {
+  margin-top: 120px;
+  margin-bottom: 40px;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 2px 2px 10px black;
+}
+
+/* =========================
+   SEARCH RESULTS
+========================= */
+
+.search-item {
+  background: white;
+  width: 80%;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.si-title {
+  font-size: 20px;
+}
+
+.si-title a {
+  color: #6a1b9a;
+  text-decoration: none;
+}
+
+.si-link {
+  color: green;
+  font-size: 13px;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.search-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* =========================
+   FOOTER (FIXED)
+========================= */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #111;
+  color: white;
+  text-align: center;
+  line-height: 60px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .search-item {
+    width: 95%;
+  }
+
+  .title-index {
+    margin-top: 60px;
+  }
+}
